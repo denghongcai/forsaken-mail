@@ -39,7 +39,10 @@ export default function App() {
 
   const listQuery = useMessageList(ready)
   const detailQuery = useMessageDetail(selectedId, ready)
-  const realtimeConnected = useRealtimeStatus(ready)
+  const realtimeConnected = useRealtimeStatus(
+    ready,
+    state.status === 'ready' ? state.account.token : null,
+  )
   const markSeen = useMarkSeen()
   const deleteMutation = useDeleteMessage(() => {
     setSelectedId(null)
