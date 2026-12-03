@@ -53,8 +53,12 @@ export function useRealtimeMessages(enabled: boolean): void {
  * Live socket connection state (for the header badge). Tracks the socket's
  * connect/disconnect lifecycle so the UI can show when realtime push is
  * unavailable and socket.io is reconnecting.
+ *
+ * `token` participates in the effect dependencies: switching accounts replaces
+ * the module-level socket instance, and the listeners must rebind to the new
+ * one (otherwise the badge stays "reconnecting" until a full reload).
  */
-export function useRealtimeStatus(enabled: boolean): boolean {
+export function useRealtimeStatus(enabled: boolean, token: string | null): boolean {
   const [connected, setConnected] = useState(false)
 
   useEffect(() => {
@@ -69,7 +73,7 @@ export function useRealtimeStatus(enabled: boolean): boolean {
       socket.off('connect', update)
       socket.off('disconnect', update)
     }
-  }, [enabled])
+  }, [enabled, token])
 
   return connected
 }
